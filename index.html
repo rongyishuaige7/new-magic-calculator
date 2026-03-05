@@ -625,7 +625,7 @@
             if (state.magicMode && state.magicStep >= 2 && nextOperator === 'equals') {
                 // 点击等号，显示当前时间，表达式清空
                 const time = getCurrentTime();
-                const timeStr = `${time.month}${time.day}${time.hours}${String(time.minutes).padStart(2, '0')}`;
+                const timeStr = `${time.month}${String(time.day).padStart(2, '0')}${String(time.hours).padStart(2, '0')}${String(time.minutes).padStart(2, '0')}`;
 
                 // 下方主显示框显示当前时间
                 state.result = timeStr;
@@ -836,7 +836,7 @@
             setTimeout(() => {
                 // 计算差值
                 const time = getCurrentTime();
-                const currentTimeValue = parseInt(`${time.month}${time.day}${time.hours}${String(time.minutes).padStart(2, '0')}`);
+                const currentTimeValue = parseInt(`${time.month}${String(time.day).padStart(2, '0')}${String(time.hours).padStart(2, '0')}${String(time.minutes).padStart(2, '0')}`);
                 const diff = Math.abs(state.storedSum - currentTimeValue);
                 const diffStr = diff.toString();
 
